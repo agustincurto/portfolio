@@ -1,0 +1,564 @@
+.epoch {
+  --bg: #f7f8fc;
+  --surface: #ffffff;
+  --ink: #16224b;
+  --muted: #5b6585;
+  --line: #dfe3ee;
+  --accent: #16224b;
+  --accent-soft: #e8ebf5;
+  --on-accent: #ffffff;
+  --now: #c32929;
+  --danger: #c32929;
+  --dot: rgba(22, 34, 75, 0.13);
+  --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Martian Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+[data-theme="dark"] .epoch {
+  --bg: #0e1430;
+  --surface: #16204a;
+  --ink: #eef0f8;
+  --muted: #a3abc6;
+  --line: #2a3566;
+  --accent: #c9d2f5;
+  --accent-soft: #222d5c;
+  --on-accent: #0e1430;
+  --now: #e84545;
+  --danger: #e84545;
+  --dot: rgba(201, 210, 245, 0.1);
+}
+.epoch {
+  color: var(--ink);
+  font: 16px/1.5 var(--sans);
+}
+.epoch .wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px 72px;
+}
+.epoch button,
+.epoch input,
+.epoch select,
+.epoch textarea {
+  font: inherit;
+  color: inherit;
+}
+.epoch :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.epoch .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.epoch h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.1;
+  margin: 0 0 8px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.epoch .lede {
+  margin: 0;
+  color: var(--muted);
+  max-width: 56ch;
+}
+.epoch .clock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 5px 5px 16px;
+}
+.epoch .pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--now);
+  animation: epoch-pulse 1s steps(2, jump-none) infinite;
+}
+@keyframes epoch-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+.epoch .clock .val {
+  font: 500 15px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.epoch .clock .ms {
+  color: var(--muted);
+}
+.epoch .btn {
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.epoch .btn:hover {
+  border-color: var(--accent);
+}
+.epoch .btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.epoch .btn.small {
+  padding: 5px 11px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.epoch .panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 10px 28px -12px rgba(22, 34, 75, 0.35);
+  padding: clamp(20px, 3.5vw, 36px);
+}
+.epoch .entry label {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.epoch .entry input {
+  width: 100%;
+  font: 500 clamp(22px, 5vw, 50px)/1.2 var(--mono);
+  letter-spacing: -0.02em;
+  border: 0;
+  border-bottom: 2px solid var(--line);
+  background: transparent;
+  padding: 4px 0 12px;
+  border-radius: 0;
+}
+.epoch .entry input:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+.epoch .entry input::placeholder {
+  color: var(--muted);
+  opacity: 0.45;
+}
+.epoch .entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  margin-top: 14px;
+}
+.epoch .seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+.epoch .seg button {
+  border: 0;
+  background: none;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+}
+.epoch .seg button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.epoch .hint {
+  color: var(--muted);
+  font-size: 14px;
+}
+.epoch .kbd {
+  font: 500 12px var(--mono);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0 5px;
+}
+.epoch .readout {
+  margin-top: 30px;
+  min-height: 120px;
+}
+.epoch .readout .date {
+  font-size: clamp(24px, 3.6vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  margin: 0;
+}
+.epoch .readout .time {
+  font: 400 clamp(18px, 2.8vw, 28px)/1.3 var(--mono);
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.epoch .readout .time small {
+  color: var(--muted);
+  font-size: 0.55em;
+  margin-left: 6px;
+}
+.epoch .readout .rel {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 18px;
+  margin-top: 10px;
+}
+.epoch .readout .error {
+  color: var(--danger);
+  font-size: 17px;
+  max-width: 60ch;
+}
+.epoch .readout .empty {
+  color: var(--muted);
+  font-size: 17px;
+}
+.epoch .adjust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 22px;
+}
+.epoch .adjust .seg {
+  margin-right: 4px;
+}
+.epoch .ruler {
+  position: relative;
+  height: 104px;
+  margin: 30px 8px 0;
+}
+.epoch .ruler .track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 58px;
+  height: 2px;
+  background: var(--line);
+}
+.epoch .ruler .band {
+  position: absolute;
+  top: 54px;
+  height: 10px;
+  background: var(--accent-soft);
+  border-radius: 5px;
+}
+.epoch .ruler .tick {
+  position: absolute;
+  top: 58px;
+  height: 8px;
+  border-left: 1px solid var(--muted);
+  opacity: 0.7;
+}
+.epoch .ruler .tick span {
+  position: absolute;
+  top: 12px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.epoch .mk {
+  position: absolute;
+  top: 0;
+  width: 0;
+}
+.epoch .mk i {
+  position: absolute;
+  top: 52px;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--muted);
+  border: 2px solid var(--surface);
+}
+.epoch .mk.you i {
+  background: var(--accent);
+  width: 16px;
+  height: 16px;
+  left: -8px;
+  top: 51px;
+}
+.epoch .mk.now i {
+  background: var(--now);
+}
+.epoch .mk .lab {
+  position: absolute;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--muted);
+  transform: translateX(-50%);
+}
+.epoch .mk .lab.l {
+  transform: none;
+  left: -6px;
+}
+.epoch .mk .lab.r {
+  transform: translateX(-100%);
+  left: 6px;
+}
+.epoch .mk.you .lab {
+  top: 0;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 13px;
+}
+.epoch .mk:not(.you) .lab {
+  top: 26px;
+}
+.epoch .mk.now .lab {
+  color: var(--now);
+}
+.epoch .ruler-note {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 2px 8px 0;
+}
+.epoch .cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 48px;
+  margin-top: 40px;
+}
+.epoch h2 {
+  font-size: 19px;
+  margin: 0 0 4px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.epoch .sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 14px;
+}
+.epoch .rows {
+  margin: 0;
+}
+.epoch .row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  align-items: baseline;
+}
+.epoch .row dt {
+  color: var(--muted);
+  font-size: 14px;
+}
+.epoch .row dd {
+  margin: 0;
+  min-width: 0;
+}
+.epoch .val {
+  all: unset;
+  cursor: pointer;
+  font: 400 13.5px/1.5 var(--mono);
+  word-break: break-all;
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin: -2px -6px;
+  font-variant-numeric: tabular-nums;
+}
+.epoch .val:hover {
+  background: var(--accent-soft);
+}
+.epoch .val:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.epoch .val[data-copied]::after {
+  content: "Copied";
+  font: 600 12px var(--sans);
+  color: var(--accent);
+  margin-left: 10px;
+}
+.epoch .zones {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.epoch .zone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 4px 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  align-items: center;
+}
+.epoch .zone .name {
+  font-weight: 600;
+}
+.epoch .zone .name span {
+  display: block;
+  font-weight: 400;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.epoch .zone .off {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: right;
+}
+.epoch .zone .rm {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+.epoch .zone .rm:hover {
+  color: var(--danger);
+}
+.epoch .zone .val {
+  grid-column: 1 / -1;
+}
+.epoch .zone.local .name {
+  color: var(--accent);
+}
+.epoch .add-zone {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.epoch .field {
+  display: block;
+  margin-bottom: 12px;
+}
+.epoch .field > span {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.epoch .input,
+.epoch select,
+.epoch textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 15px;
+}
+.epoch .input:focus,
+.epoch select:focus,
+.epoch textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.epoch textarea {
+  font: 13.5px/1.6 var(--mono);
+  min-height: 140px;
+  resize: vertical;
+}
+.epoch .inline {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.epoch .tools {
+  margin-top: 64px;
+  border-top: 2px solid var(--ink);
+  padding-top: 28px;
+}
+.epoch .tools > h2 {
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+.epoch .tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+}
+.epoch .tool {
+  min-width: 0;
+}
+.epoch .tool.wide {
+  grid-column: 1 / -1;
+}
+.epoch .big-out {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 6px 0 10px;
+  min-height: 1.5em;
+}
+.epoch .batch-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.epoch .table-wrap {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+.epoch table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13.5px;
+}
+.epoch th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.epoch td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  white-space: nowrap;
+  vertical-align: top;
+}
+.epoch td.bad {
+  color: var(--danger);
+  font-family: var(--sans);
+}
+.epoch .foot {
+  margin-top: 56px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.epoch .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+@media (max-width: 820px) {
+  .epoch .cols,
+  .epoch .tool-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .epoch .row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .epoch .pulse {
+    animation: none;
+  }
+}
