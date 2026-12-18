@@ -54,7 +54,7 @@ function role(r, detail, full) {
       <h3>${esc(r.title)} <span class="at">·</span> ${r.url ? `<a href="${r.url}">${esc(r.company)}</a>` : esc(r.company)}</h3>
       <span class="date">${when(r.start, r.end)}</span>
     </header>
-    <p>${esc(r.summary)}</p>
+    <p>${esc(r.summary)}${!full && detail?.stack ? ` <span class="stack">Stack: ${esc(detail.stack)}.</span>` : ""}</p>
     ${bullets.length ? `<ul>${bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
     ${tech.length ? `<p class="tech">${tech.map(esc).join(" · ")}</p>` : ""}
   </article>`
@@ -107,13 +107,15 @@ function page(full) {
   .role ul { margin: 3px 0 0 14px; }
   .role li { margin-top: 1px; }
   .role li::marker { color: var(--red); }
+  .role .stack { color: var(--ink); }
   .role .tech { font-family: "Martian Mono", monospace; font-size: 7pt; margin-top: 3px; color: var(--muted); }
 
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 22px; }
-  .rows { display: grid; grid-template-columns: 92px 1fr; gap: 3px 12px; }
+  .rows { display: grid; grid-template-columns: 100px 1fr; gap: 3px 12px; }
   .rows dt { font-weight: 700; }
   .rows dd { color: var(--muted); }
   .edu { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 4px; break-inside: avoid; }
+  .edus { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
   .edu b { font-weight: 700; }
   .edu span { color: var(--muted); }
   .edu .date { font-family: "Martian Mono", monospace; font-size: 7.6pt; color: var(--muted); white-space: nowrap; text-align: right; }
@@ -180,8 +182,11 @@ function page(full) {
 
   <section>
     <h2>Education</h2>
+    <div class="${full ? "" : "edus"}">
     ${EDUCATION.map(
-      (e) => `<div class="edu"><div><b>${esc(e.title)}</b><br><span>${esc(UNIVERSITY.name)} (${esc(FACULTY.name)})</span></div>
+      (
+        e,
+      ) => `<div class="edu"><div><b>${esc(e.title)}</b><br><span>${esc(UNIVERSITY.name)} (${esc(FACULTY.name)})</span></div>
       <div class="date">${esc(e.years)}<br>GPA ${esc(e.gpa)}</div></div>`,
     ).join("")}
     ${
@@ -192,6 +197,7 @@ function page(full) {
           ).join("")
         : ""
     }
+    </div>
   </section>
 </body>
 </html>`

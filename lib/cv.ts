@@ -2,7 +2,9 @@
 // else, such as roles, dates, stack and education, comes from lib/data.ts.
 // Keys are the company names used in ROLES and TEACHING.
 
-export type CvDetail = { highlights?: string[]; tech?: string[] }
+// `stack` is shown at the end of the role's summary in the short CV; the full
+// CV shows `tech` under the bullets instead.
+export type CvDetail = { highlights?: string[]; tech?: string[]; stack?: string }
 
 export const CV_ROLES: Record<string, CvDetail> = {
   Frangus: {
@@ -11,7 +13,8 @@ export const CV_ROLES: Record<string, CvDetail> = {
   },
   Compass: {
     highlights: [],
-    tech: [],
+    tech: ["Python", "Go", "gRPC microservices", "AWS Lambda", "DynamoDB", "Kafka", "Spark", "Airflow"],
+    stack: "Python, Go, gRPC microservices, AWS Lambda, DynamoDB, Kafka, Spark, Airflow",
   },
   Splight: {
     highlights: [
@@ -36,6 +39,7 @@ export const CV_ROLES: Record<string, CvDetail> = {
       "Developed and optimized job scheduling algorithms for efficient resource allocation and task execution.",
     ],
     tech: ["Python", "Django", "Celery", "PostgreSQL", "Docker", "Kubernetes"],
+    stack: "Python, Django, Celery, PostgreSQL, Docker, Kubernetes",
   },
   "Mercado Libre": {
     highlights: [
@@ -44,6 +48,7 @@ export const CV_ROLES: Record<string, CvDetail> = {
       "Found and fixed performance bottlenecks to improve application speed and efficiency.",
     ],
     tech: ["Python", "Django", "Go", "Gin", "PostgreSQL", "Docker", "Artillery", "Datadog", "Kibana", "New Relic"],
+    stack: "Python, Go, Django, Gin, PostgreSQL, Docker, Datadog",
   },
   Bitlogic: {
     highlights: [

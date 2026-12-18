@@ -633,6 +633,10 @@ section.block {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
+/* An odd card left alone on the last row spans the full width. */
+.stack .card:last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1;
+}
 .stack .card {
   padding: 22px;
   box-shadow: none;
@@ -662,6 +666,12 @@ section.block {
 @media (max-width: 860px) {
   .stack {
     grid-template-columns: 1fr 1fr;
+  }
+  .stack .card:last-child:nth-child(3n + 1) {
+    grid-column: auto;
+  }
+  .stack .card:last-child:nth-child(2n + 1) {
+    grid-column: 1 / -1;
   }
 }
 @media (max-width: 560px) {
