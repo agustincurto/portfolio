@@ -211,18 +211,19 @@ export const PROJECTS: Project[] = [
 export const STACK: { label: string; items: string[] }[] = [
   { label: "Languages", items: ["Python", "Go", "Java", "JavaScript"] },
   { label: "Frameworks", items: ["Django", "FastAPI", "Flask", "React", "Next.js"] },
+  { label: "Databases", items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "DynamoDB", "Elasticsearch"] },
+  { label: "Data processing", items: ["Spark", "Airflow", "Kafka"] },
   {
-    label: "Data",
-    items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "DynamoDB", "Elasticsearch", "Kafka"],
+    label: "Infrastructure",
+    items: ["AWS (Lambda, S3, ECS/EKS)", "Docker", "Docker Compose", "Kubernetes", "Terraform", "GitHub Actions"],
   },
-  { label: "Infrastructure", items: ["AWS", "Docker", "Docker Compose", "Kubernetes", "Terraform", "GitHub Actions"] },
   {
     label: "Observability",
     items: ["Datadog", "Grafana", "Prometheus", "Chronosphere", "OpenTelemetry", "Sentry", "OpsGenie"],
   },
   {
     label: "Architecture",
-    items: ["Distributed systems", "Event-driven", "Microservices", "REST APIs", "Async processing"],
+    items: ["Distributed systems", "Microservices", "gRPC", "REST APIs", "Event-driven", "Async processing"],
   },
 ]
 
@@ -244,7 +245,7 @@ export const EDUCATION = [
   },
 ]
 
-export const LANGUAGES = ["Spanish (native)", "English (professional)"]
+export const LANGUAGES = ["Spanish (native)", "English (C1, professional)"]
 
 export type Tool = {
   slug: string
